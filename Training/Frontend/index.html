@@ -1,0 +1,916 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrainingHub - Management Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #20243a;
+}
+
+header {
+    background: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #0000000a;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #5757d9;
+}
+
+.connection {
+    font-size: 13px;
+    color: #777;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.heading h1 {
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.heading p {
+    color: #858b9b;
+}
+
+button {
+    border: none;
+    padding: 11px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.primary {
+    background: #5757d9;
+    color: white;
+}
+
+.primary:hover {
+    background: #4242bb;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.card p {
+    color: #858b9b;
+    font-size: 13px;
+}
+
+.card h2 {
+    margin-top: 12px;
+    font-size: 28px;
+    color: #5757d9;
+}
+
+.panel {
+    background: white;
+    border-radius: 13px;
+    padding: 22px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.panel-header h2 {
+    font-size: 19px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+}
+
+input, select {
+    padding: 11px;
+    border: 1px solid #dfe2eb;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #5757d9;
+}
+
+#search {
+    width: 220px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+th {
+    background: #f8f9fc;
+    color: #858b9b;
+    font-size: 12px;
+    text-align: left;
+    padding: 14px;
+}
+
+td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.active {
+    color: #16845b;
+    background: #e6f7ef;
+}
+
+.inactive {
+    color: #777;
+    background: #eff0f3;
+}
+
+.edit {
+    background: #eeeeff;
+    color: #5757d9;
+    margin-right: 5px;
+}
+
+.delete {
+    background: #fff0f0;
+    color: #d33;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 10;
+}
+
+.modal-box {
+    background: white;
+    width: 600px;
+    max-width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.close {
+    background: #eee;
+    font-size: 18px;
+    padding: 5px 11px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checkbox-row input {
+    width: auto;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.cancel {
+    background: #eee;
+    color: #444;
+}
+
+#message {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #222b3d;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 8px;
+    display: none;
+    max-width: 90%;
+}
+
+@media(max-width: 800px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .filters {
+        width: 100%;
+    }
+
+    #search {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+@media(max-width: 550px) {
+    .heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cards {
+        gap: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    #search, .filters select {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TrainingHub</div>
+    <div class="connection" id="connection">● Connecting...</div>
+</header>
+
+<main>
+
+    <section class="heading">
+        <div>
+            <h1>Training Programs</h1>
+            <p>Manage all your training programs in one place.</p>
+        </div>
+
+        <button class="primary" onclick="openAddModal()">
+            + Add Program
+        </button>
+    </section>
+
+    <section class="cards">
+
+        <div class="card">
+            <p>Total Programs</p>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Active Programs</p>
+            <h2 id="activeCount">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Inactive Programs</p>
+            <h2 id="inactiveCount">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Course Hours</p>
+            <h2 id="hoursCount">0</h2>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <h2>All Training Programs</h2>
+
+            <div class="filters">
+                <input type="text" id="search"
+                    placeholder="Search programs..."
+                    oninput="renderPrograms()">
+
+                <select id="statusFilter"
+                    onchange="renderPrograms()">
+                    <option value="all">All Status</option>
+                    <option value="true">Active</option>
+                    <option value="false">Inactive</option>
+                </select>
+
+                <button class="primary" onclick="loadPrograms()">Refresh</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Program Name</th>
+                        <th>Technology</th>
+                        <th>Level</th>
+                        <th>Duration</th>
+                        <th>Fee</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="programTable">
+                    <tr>
+                        <td colspan="8">Loading programs...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- ADD / UPDATE MODAL -->
+
+<div class="modal" id="programModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Add Training Program</h2>
+            <button class="close" onclick="closeModal()">×</button>
+        </div>
+
+        <form id="programForm">
+
+            <input type="hidden" id="programId">
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label>Program Name *</label>
+                    <input type="text" id="programName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Technology *</label>
+                    <input type="text" id="technology" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Course Level *</label>
+                    <select id="courseLevel" required>
+                        <option value="">Select Level</option>
+                        <option>Beginner</option>
+                        <option>Intermediate</option>
+                        <option>Advanced</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Duration (Weeks) *</label>
+                    <input type="number" id="durationWeeks" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Hours *</label>
+                    <input type="number" id="totalHours" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Course Fee (₹) *</label>
+                    <input type="number" id="courseFee" min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Trainer Name *</label>
+                    <input type="text" id="trainerName" required>
+                </div>
+
+                <div class="form-group full">
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="programStatus" checked>
+                        <label for="programStatus">Active Program</label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="form-buttons">
+                <button type="button" class="cancel" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="primary" id="saveButton">Save Program</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<div id="message"></div>
+
+<script>
+
+// SPRING BOOT API URL
+
+const API = "http://localhost:8080/api/Trainings";
+
+let programs = [];
+
+// API REQUEST FUNCTION
+
+async function apiRequest(url, options = {}) {
+
+    const response = await fetch(url, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...options.headers
+        }
+    });
+
+    const text = await response.text();
+
+    if (!response.ok) {
+        throw new Error(text || "API request failed");
+    }
+
+    if (!text) return null;
+
+    try {
+        return JSON.parse(text);
+    } catch {
+        return text;
+    }
+}
+
+// MESSAGE
+
+function showMessage(text) {
+
+    const message = document.getElementById("message");
+
+    message.innerText = text;
+    message.style.display = "block";
+
+    setTimeout(() => {
+        message.style.display = "none";
+    }, 3000);
+}
+
+// CHECK API CONNECTION
+
+async function checkConnection() {
+
+    try {
+
+        await apiRequest(API + "/Test");
+
+        document.getElementById("connection").innerText =
+            "● API Connected";
+
+        document.getElementById("connection").style.color = "green";
+
+    } catch {
+
+        document.getElementById("connection").innerText =
+            "● API Disconnected";
+
+        document.getElementById("connection").style.color = "red";
+
+    }
+}
+
+// GET ALL PROGRAMS
+
+async function loadPrograms() {
+
+    try {
+
+        const data = await apiRequest(API + "/Total-training");
+
+        if (!Array.isArray(data)) {
+            throw new Error("Expected a list of programs from the backend");
+        }
+
+        programs = data;
+
+        renderPrograms();
+
+        checkConnection();
+
+    } catch (error) {
+
+        document.getElementById("programTable").innerHTML =
+            `<tr><td colspan="8">Unable to load programs. Check your backend and API URL.</td></tr>`;
+
+        showMessage("Backend connection failed: " + error.message);
+
+        document.getElementById("connection").innerText =
+            "● API Disconnected";
+
+        document.getElementById("connection").style.color = "red";
+
+    }
+}
+
+// UPDATE DASHBOARD
+
+function updateDashboard() {
+
+    const total = programs.length;
+
+    const active = programs.filter(p =>
+        p.programStatus === true ||
+        p.programStatus === 1 ||
+        p.programStatus === "true"
+    ).length;
+
+    const inactive = total - active;
+
+    const hours = programs.reduce(
+        (sum, p) => sum + Number(p.totalHours || 0), 0
+    );
+
+    document.getElementById("totalCount").innerText = total;
+    document.getElementById("activeCount").innerText = active;
+    document.getElementById("inactiveCount").innerText = inactive;
+    document.getElementById("hoursCount").innerText = hours;
+
+}
+
+// RENDER PROGRAMS
+
+function renderPrograms() {
+
+    updateDashboard();
+
+    const search = document.getElementById("search").value.toLowerCase();
+
+    const status = document.getElementById("statusFilter").value;
+
+    const filtered = programs.filter(p => {
+
+        const text = [
+            p.programName,
+            p.technology,
+            p.trainerName,
+            p.courseLevel
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = text.includes(search);
+
+        const active = p.programStatus === true ||
+                       p.programStatus === 1 ||
+                       p.programStatus === "true";
+
+        const matchesStatus =
+            status === "all" ||
+            (status === "true" && active) ||
+            (status === "false" && !active);
+
+        return matchesSearch && matchesStatus;
+
+    });
+
+    const table = document.getElementById("programTable");
+
+    if (filtered.length === 0) {
+
+        table.innerHTML =
+            `<tr><td colspan="8">No training programs found.</td></tr>`;
+
+        return;
+
+    }
+
+    table.innerHTML = filtered.map(p => {
+
+        const active = p.programStatus === true ||
+                       p.programStatus === 1 ||
+                       p.programStatus === "true";
+
+        return `
+
+        <tr>
+
+            <td>${escapeHTML(p.programId)}</td>
+
+            <td><b>${escapeHTML(p.programName)}</b></td>
+
+            <td>${escapeHTML(p.technology)}</td>
+
+            <td>${escapeHTML(p.courseLevel)}</td>
+
+            <td>${escapeHTML(p.durationWeeks)} weeks</td>
+
+            <td>₹${Number(p.courseFee || 0).toLocaleString("en-IN")}</td>
+
+            <td>
+                <span class="status ${active ? "active" : "inactive"}">
+                    ${active ? "Active" : "Inactive"}
+                </span>
+            </td>
+
+            <td>
+                <button class="edit"
+                    onclick="editProgram(${Number(p.programId)})">
+                    Edit
+                </button>
+
+                <button class="delete"
+                    onclick="deleteProgram(${Number(p.programId)})">
+                    Delete
+                </button>
+            </td>
+
+        </tr>
+
+        `;
+
+    }).join("");
+
+}
+
+// BASIC HTML ESCAPING
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+
+}
+
+// OPEN ADD MODAL
+
+function openAddModal() {
+
+    document.getElementById("programForm").reset();
+
+    document.getElementById("programId").value = "";
+
+    document.getElementById("programStatus").checked = true;
+
+    document.getElementById("modalTitle").innerText =
+        "Add Training Program";
+
+    document.getElementById("saveButton").innerText =
+        "Save Program";
+
+    document.getElementById("programModal").style.display = "flex";
+
+}
+
+// CLOSE MODAL
+
+function closeModal() {
+
+    document.getElementById("programModal").style.display = "none";
+
+}
+
+// EDIT PROGRAM
+
+function editProgram(id) {
+
+    const p = programs.find(x => Number(x.programId) === Number(id));
+
+    if (!p) {
+        showMessage("Program not found");
+        return;
+    }
+
+    document.getElementById("programId").value = p.programId;
+    document.getElementById("programName").value = p.programName;
+    document.getElementById("technology").value = p.technology;
+    document.getElementById("courseLevel").value = p.courseLevel;
+    document.getElementById("durationWeeks").value = p.durationWeeks;
+    document.getElementById("totalHours").value = p.totalHours;
+    document.getElementById("courseFee").value = p.courseFee;
+    document.getElementById("trainerName").value = p.trainerName;
+
+    document.getElementById("programStatus").checked =
+        p.programStatus === true ||
+        p.programStatus === 1 ||
+        p.programStatus === "true";
+
+    document.getElementById("modalTitle").innerText =
+        "Update Training Program";
+
+    document.getElementById("saveButton").innerText =
+        "Update Program";
+
+    document.getElementById("programModal").style.display = "flex";
+
+}
+
+// ADD / UPDATE PROGRAM
+
+document.getElementById("programForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const id = document.getElementById("programId").value;
+
+    const entity = {
+
+        programName: document.getElementById("programName").value.trim(),
+
+        technology: document.getElementById("technology").value.trim(),
+
+        courseLevel: document.getElementById("courseLevel").value,
+
+        durationWeeks: Number(document.getElementById("durationWeeks").value),
+
+        totalHours: Number(document.getElementById("totalHours").value),
+
+        courseFee: Number(document.getElementById("courseFee").value),
+
+        trainerName: document.getElementById("trainerName").value.trim(),
+
+        programStatus: document.getElementById("programStatus").checked
+
+    };
+
+    try {
+
+        if (id) {
+
+            await apiRequest(API + "/Update-training/" + id, {
+
+                method: "PUT",
+
+                body: JSON.stringify(entity)
+
+            });
+
+            showMessage("Training program updated successfully");
+
+        } else {
+
+            await apiRequest(API + "/add", {
+
+                method: "POST",
+
+                body: JSON.stringify(entity)
+
+            });
+
+            showMessage("Training program added successfully");
+
+        }
+
+        closeModal();
+
+        loadPrograms();
+
+    } catch (error) {
+
+        showMessage("Operation failed: " + error.message);
+
+    }
+
+});
+
+// DELETE PROGRAM
+
+async function deleteProgram(id) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this training program?"
+    );
+
+    if (!confirmDelete) return;
+
+    try {
+
+        await apiRequest(API + "/Delete-training/" + id, {
+
+            method: "DELETE"
+
+        });
+
+        showMessage("Training program deleted successfully");
+
+        loadPrograms();
+
+    } catch (error) {
+
+        showMessage("Delete failed: " + error.message);
+
+    }
+
+}
+
+// START APPLICATION
+
+checkConnection();
+
+loadPrograms();
+
+</script>
+
+</body>
+</html>
